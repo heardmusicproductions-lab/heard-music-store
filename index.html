@@ -631,8 +631,25 @@ function renderBeats() {
   container.innerHTML = beats.map((beat, index) => `
     <div class="beat-card">
     <img src="${beat.image}" alt="${beat.title}" onclick="openBeat(${index})" style="width:100%;border-radius:10px;margin-bottom:10px;cursor:pointer;">
-      <h3>${beat.title}</h3>
-      <p>${beat.description}</p>
+   <h3>${beat.title}</h3>
+
+${(beat.bpm || beat.key || beat.mood) ? `
+  <div style="
+    font-size:12px;
+    color:#d4af37;
+    margin:6px 0 10px;
+    line-height:1.5;
+    font-weight:bold;
+  ">
+    ${beat.bpm ? `${beat.bpm} BPM` : ''}
+    ${beat.bpm && beat.key ? ' • ' : ''}
+    ${beat.key ? `${beat.key}` : ''}
+    ${(beat.bpm || beat.key) && beat.mood ? '<br>' : ''}
+    ${beat.mood ? `${beat.mood}` : ''}
+  </div>
+` : ''}
+
+<p>${beat.description}</p>
       
 <button onclick="addBeatToCart(${index}, 'mp3')">
   MP3 - £${beats[index].mp3Price}
