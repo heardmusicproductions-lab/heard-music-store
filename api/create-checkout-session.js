@@ -42,10 +42,10 @@ module.exports = async function handler(req, res) {
       line_items,
 
       success_url:
-        "https://heard-music-store.vercel.app/success.html?session_id={CHECKOUT_SESSION_ID}",
+"https://www.heardmusicycsyh.com/success.html?session_id={CHECKOUT_SESSION_ID}",
 
       cancel_url:
-        "https://heard-music-store.vercel.app/cancel.html"
+        "https://www.heardmusicycsyh.com/cancel.html"
 
     });
 
